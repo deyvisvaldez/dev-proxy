@@ -1,0 +1,25 @@
+name: proxy
+
+services:
+  traefik:
+    image: traefik:v3.8.3
+    container_name: dev-proxy-traefik
+    restart: unless-stopped
+    command:
+      # Descubre los contenedores con labels traefik.enable=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      # Usa la red "proxy" para llegar a los contenedores de cada proyecto
+      - --providers.docker.network=proxy
+      - --entrypoints.web.address=:80
+      - --log.level=INFO
+    ports:
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: proxy
