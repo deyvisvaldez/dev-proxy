@@ -1,7 +1,7 @@
 # dev-proxy
 
 Proxy reverso compartido para todos los proyectos locales. Permite usar URLs
-como `http://dtodito.local` (sin puerto) sin que los proyectos choquen entre sí
+como `http://mi-proyecto.local` (sin puerto) sin que los proyectos choquen entre sí
 por los puertos 80/8081/8082.
 
 Usa **Traefik v3** y descubre automáticamente los contenedores que tengan las
@@ -95,8 +95,8 @@ No hace falta reiniciar Traefik: detecta los contenedores automáticamente.
 
 Usa un hostname y nombres de router distintos por instancia, por ejemplo:
 
--   `dtodito.local` / router `dtodito`
--   `dtodito-b.local` / router `dtodito-b`
+-   `mi-proyecto.local` / router `mi-proyecto`
+-   `mi-proyecto-b.local` / router `mi-proyecto-b`
 
 No hay conflicto de puertos porque ambos proyectos solo exponen el 80 dentro de
 la red Docker.
